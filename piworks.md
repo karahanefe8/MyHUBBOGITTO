@@ -1,33 +1,33 @@
 # User Management Screen - UI Specification
 
-## 1. Overview
-Bu belge, yazılım geliştiricileri için Kullanıcı Yönetimi arayüzünün gereksinimlerini, UI bileşenlerini, sayfa davranışlarını ve başlangıç durumunu tanımlar. Ekran, solda verilerin listelendiği bir tablo ve sağda detayların yönetildiği bir form olmak üzere ikili bir panel yapısından oluşmaktadır.
+## Overview
+This document defines the requirements, UI components, page behavior, and initial state of the User Management interface for software developers. The screen consists of a dual-panel layout: a Data Grid on the left for listing user records, and a Details Form on the right for managing user information.
 
-## 2. Initial State
-* **Veri Yükleme:** Sayfa ilk açıldığında, mevcut kullanıcı listesi arka uçtan çekilir ve sol paneldeki tabloya yüklenir. Varsayılan olarak aktif ve pasif tüm kullanıcılar listelenir.
-* **Form Paneli:** Varsayılan olarak form alanları boş olmalı veya tablo yüklenene kadar pasif durumda bekletilmelidir. Herhangi bir kullanıcı seçili olmadığı sürece form başlığı görünmez veya "New User" durumunda bekler.
-* **Araç Çubuğu:** "Hide Disabled User" onay kutusu varsayılan olarak işaretsiz olarak gelir.
+## Initial State
+* **Data Loading:** When the page is initially loaded, the current user list is fetched from the backend and populated into the data grid on the left. By default, all users (both enabled and disabled) are listed.
+* **Form Panel:** By default, the form fields are empty or disabled until the data grid is loaded. If no user is selected from the grid, the form title remains as "New User".
+* **Toolbar:** The "Hide Disabled User" checkbox is unchecked by default.
 
-## 3. UI Components & Behavior
+## UI Components & Behavior
 
-### 3.1. Üst Araç Çubuğu
-* **`+ New User` Butonu:** Tıklandığında sol tablodaki mevcut satır seçimleri kaldırılır. Sağ paneldeki form tamamen temizlenir ve yeni veri girişine hazır hale getirilir. Sağ panel başlığı "New User" olarak güncellenir.
-* **`Hide Disabled User` Checkbox:** İşaretlendiğinde, sol tablodaki "Enabled" sütun değeri "false" olan tüm kullanıcılar listeden gizlenir. İşaret kaldırıldığında liste başlangıç durumuna döner.
-* **`Save User` Butonu:** Sağ taraftaki formdaki verileri kaydetmek için kullanılır. Tıklandığında öncelikle form validasyonu çalışır. Başarılı olursa, bilgiler arka uca iletilir. İşlem tamamlandığında sol tablo güncellenir.
+### Top Toolbar
+* **`+ New User` Button:** When clicked, any existing row selection in the left data grid is cleared. The form on the right panel is completely cleared and made ready for new data entry. The right panel title is updated to "New User".
+* **`Hide Disabled User` Checkbox:** When checked, all users with the "Enabled" column value set to "false" are hidden from the left data grid. When unchecked, the list returns to its initial state.
+* **`Save User` Button:** Used to save the data in the right-side form. When clicked, form validation runs first. If validation passes, the data is submitted to the backend. Once the operation is complete, the left data grid is updated.
 
-### 3.2. Veri Tablosu
-* **Sütunlar:** `ID`, `User Name`, `Email`, `Enabled`.
-* **Sütun Özellikleri:** Her sütun başlığında sıralama ve filtreleme simgeleri bulunur.
-* **Satır Seçimi:** Tablodan bir satıra tıklandığında, ilgili satır vurgulanır. Seçilen kullanıcının tüm detayları sağ paneldeki forma otomatik olarak doldurulur. Form başlığı "Edit User" olarak güncellenir.
+### Data Grid
+* **Columns:** `ID`, `User Name`, `Email`, `Enabled`.
+* **Column Features:** Each column header contains sorting and filtering icons.
+* **Row Selection:** When a row in the grid is clicked, that row is highlighted. All details of the selected user are automatically populated into the form on the right panel.
 
-### 3.3. Kullanıcı Detay Formu
-* **`Username`:** Metin kutusu. Benzersiz olmalıdır.
-* **`Display Name`:** Metin kutusu.
-* **`Phone`:** Metin kutusu. Sadece rakam ve telefon formatı kabul edilmelidir.
-* **`Email`:** Metin kutusu.
-* **`User Roles`:** Açılır Liste. "Guest", "Admin", "SuperAdmin" seçenekleri listelenir.
-* **`Enabled`:** Onay Kutusu. Kullanıcının sisteme erişim durumunu kontrol eder.
+### User Details Form
+* **`Username`:** Text input. Must be unique.
+* **`Display Name`:** Text input.
+* **`Phone`:** Text input. Only numbers and valid phone formats should be accepted.
+* **`Email`:** Text input.
+* **`User Roles`:** Dropdown select. Lists the options: "Guest", "Admin", and "SuperAdmin".
+* **`Enabled`:** Checkbox. Controls the user's access status to the system.
 
-## 4. Validation Rules
-* `Username` ve `Email` alanları zorunlu olmalıdır. Boş bırakılıp "Save User" butonuna basılırsa işlem engellenmeli ve ilgili alanların altında hata mesajı gösterilmelidir.
-* `Email` alanı standart e-posta doğrulamasına tabi tutulmalıdır. Geçersiz bir format girildiğinde kullanıcı uyarılmalıdır.
+## Validation Rules
+* The `Username` and `Email` fields are required. If they are left empty and the "Save User" button is clicked, the action must be prevented, and an error message should be displayed below the relevant fields.
+* The `Email` field must be validated against standard email formats. The user must be warned if an invalid format is entered.
